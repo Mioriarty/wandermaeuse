@@ -176,9 +176,10 @@ class PostPublishingTest extends TestCase
         $this->actingAs($admin)->get('/blog')->assertInertia(fn (AssertableInertia $page) => $page
             ->where('total', 2)
             ->where('groups.0.posts.0.previewLabel', 'Entwurf'));
+        // Die Route liest sich von oben nach unten, ein Entwurf ohne Datum steht dort zuletzt.
         $this->actingAs($admin)->get('/reise')->assertInertia(fn (AssertableInertia $page) => $page
-            ->where('stops.0.posts.0.slug', 'entwurf-liste')
-            ->where('stops.0.posts.0.previewLabel', 'Entwurf'));
+            ->where('stops.0.posts.1.slug', 'entwurf-liste')
+            ->where('stops.0.posts.1.previewLabel', 'Entwurf'));
 
         $this->actingAs($admin)->get('/feed.xml')->assertDontSee('entwurf-liste');
         $this->actingAs($admin)->get('/sitemap.xml')->assertDontSee('entwurf-liste');

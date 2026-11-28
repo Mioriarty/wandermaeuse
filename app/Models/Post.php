@@ -95,6 +95,17 @@ class Post extends Model
         return $query->orderByRaw('published_at is null desc')->latest('published_at');
     }
 
+    /**
+     * In the order the trip went: by the first day the entry tells of, or by
+     * its publication when it has no period. Entries with neither come last.
+     */
+    public function scopeChronological(Builder $query): Builder
+    {
+        return $query->orderByRaw('coalesce(period_starts_on, published_at) is null')
+            ->orderByRaw('coalesce(period_starts_on, published_at)')
+            ->orderBy('id');
+    }
+
     /** "Entwurf" or "Geplant" while readers cannot see the entry yet, else null. */
     public function previewLabel(): ?string
     {

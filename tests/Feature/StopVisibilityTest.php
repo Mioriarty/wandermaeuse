@@ -51,6 +51,29 @@ class StopVisibilityTest extends TestCase
             ->where('stops.1.name', 'Puebla'));
     }
 
+    public function test_the_entries_of_a_stop_follow_the_trip_from_top_to_bottom(): void
+    {
+        $oaxaca = Stop::where('name', 'Oaxaca')->first();
+        $entry = fn (string $slug, ?string $startsOn, string $publishedAt) => Post::create([
+            'title' => $slug,
+            'slug' => $slug,
+            'status' => Post::STATUS_PUBLISHED,
+            'published_at' => $publishedAt,
+            'period_starts_on' => $startsOn,
+            'stop_id' => $oaxaca->id,
+        ]);
+
+        // Spaeter geschrieben, aber frueher erlebt.
+        $entry('markt', '2026-10-25', '2026-11-01 10:00:00');
+        $entry('ankunft', '2026-10-20', '2026-11-05 10:00:00');
+        $entry('ohne-zeitraum', null, '2026-10-28 10:00:00');
+
+        $this->get('/reise')->assertInertia(fn (AssertableInertia $page) => $page
+            ->where('stops.0.posts.0.slug', 'ankunft')
+            ->where('stops.0.posts.1.slug', 'markt')
+            ->where('stops.0.posts.2.slug', 'ohne-zeitraum'));
+    }
+
     public function test_the_home_page_counts_only_started_stops(): void
     {
         $this->get('/')->assertInertia(fn (AssertableInertia $page) => $page
