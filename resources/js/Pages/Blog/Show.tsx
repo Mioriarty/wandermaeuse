@@ -39,7 +39,7 @@ export default function BlogShow({
     neighbours,
 }: Props) {
     return (
-        <PublicLayout>
+        <PublicLayout editHref={`/admin/eintraege/${post.id}`}>
             <Head title={post.title} />
 
             {isPreview && (

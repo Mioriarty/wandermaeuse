@@ -117,7 +117,8 @@ netcup Shared Hosting, kein Root, keine Dauerprozesse:
   mit `DraftFlag`. Der Schalter "Entwuerfe zeigen" in der oeffentlichen
   Navigation nimmt sie fuer die Sitzung aus allen Listen
   (`App\Support\DraftPreview`); unter seiner Adresse bleibt ein Entwurf fuer
-  Angemeldete trotzdem lesbar.
+  Angemeldete trotzdem lesbar. Auf einem Eintrag selbst steht an seiner
+  Stelle "Bearbeiten" (`editHref` an `PublicLayout`).
 - Newsletter: Double Opt-in ist in Deutschland Pflicht. Unbestätigte Adressen
   dürfen nie eine Kampagne bekommen (`Subscriber::scopeMailable`).
 - Vor dem Commit: `php artisan test` und `npx tsc --noEmit`.

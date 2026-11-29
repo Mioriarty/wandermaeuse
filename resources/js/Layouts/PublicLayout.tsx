@@ -29,7 +29,12 @@ function DraftSwitch({ on, className }: { on: boolean; className: string }) {
     );
 }
 
-export default function PublicLayout({ children }: { children: ReactNode }) {
+/**
+ * editHref: auf einer Seite, die sich bearbeiten laesst (ein Eintrag), steht
+ * statt des Entwurf-Schalters ein Weg in den Editor - dort gibt es keine
+ * Liste, die der Schalter aendern koennte.
+ */
+export default function PublicLayout({ children, editHref }: { children: ReactNode; editHref?: string }) {
     const { url, props } = usePage<SharedProps>();
     const [menuOpen, setMenuOpen] = useState(false);
     const flash = props.flash;
@@ -69,7 +74,13 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                                 <Link href="/admin" className="label-xs text-accent transition-colors hover:text-ink">
                                     Verwaltung
                                 </Link>
-                                <DraftSwitch on={props.auth.listsDrafts} className="flex" />
+                                {editHref ? (
+                                    <Link href={editHref} className="label-xs text-accent transition-colors hover:text-ink">
+                                        Bearbeiten
+                                    </Link>
+                                ) : (
+                                    <DraftSwitch on={props.auth.listsDrafts} className="flex" />
+                                )}
                             </>
                         )}
                     </nav>
@@ -104,7 +115,13 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                                 >
                                     Verwaltung
                                 </Link>
-                                <DraftSwitch on={props.auth.listsDrafts} className="flex min-h-14 w-full px-5" />
+                                {editHref ? (
+                                    <Link href={editHref} className="label-xs flex min-h-14 items-center px-5 text-accent">
+                                        Bearbeiten
+                                    </Link>
+                                ) : (
+                                    <DraftSwitch on={props.auth.listsDrafts} className="flex min-h-14 w-full px-5" />
+                                )}
                             </div>
                         )}
                     </nav>
