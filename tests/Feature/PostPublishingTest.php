@@ -203,6 +203,51 @@ class PostPublishingTest extends TestCase
         $this->get('/reise')->assertInertia(fn (AssertableInertia $page) => $page->where('stops.0.posts', []));
     }
 
+    /**
+     * Der Schalter in der Navigation nimmt die Entwuerfe aus den Listen, damit
+     * sich die Seite angemeldet so lesen laesst wie fuer Gaeste. Unter seiner
+     * Adresse bleibt ein Entwurf trotzdem zu sehen.
+     */
+    public function test_a_logged_in_reader_can_hide_drafts_from_the_lists(): void
+    {
+        $stop = Stop::create([
+            'name' => 'Lima', 'slug' => 'lima', 'country' => 'Peru', 'lat' => -12.0464, 'lng' => -77.0428, 'arrived_on' => '2026-02-10',
+        ]);
+        Post::create([
+            'title' => 'Entwurf',
+            'slug' => 'entwurf-versteckt',
+            'stop_id' => $stop->id,
+            'status' => Post::STATUS_DRAFT,
+            'published_at' => null,
+        ]);
+
+        $admin = User::factory()->create();
+
+        $this->actingAs($admin)->get('/')->assertInertia(fn (AssertableInertia $page) => $page
+            ->where('auth.listsDrafts', true)
+            ->has('posts', 1));
+
+        $this->actingAs($admin)->from('/reise')
+            ->put('/admin/entwuerfe-anzeigen', ['show' => false])
+            ->assertRedirect('/reise');
+
+        $this->actingAs($admin)->get('/')->assertInertia(fn (AssertableInertia $page) => $page
+            ->where('auth.listsDrafts', false)
+            ->where('posts', []));
+        $this->actingAs($admin)->get('/blog')->assertInertia(fn (AssertableInertia $page) => $page->where('total', 0));
+        $this->actingAs($admin)->get('/reise')->assertInertia(fn (AssertableInertia $page) => $page->where('stops.0.posts', []));
+        $this->actingAs($admin)->get('/blog/entwurf-versteckt')->assertOk();
+
+        $this->actingAs($admin)->put('/admin/entwuerfe-anzeigen', ['show' => true]);
+        $this->actingAs($admin)->get('/blog')->assertInertia(fn (AssertableInertia $page) => $page->where('total', 1));
+    }
+
+    public function test_a_guest_can_neither_flip_the_draft_switch_nor_sees_it_on(): void
+    {
+        $this->put('/admin/entwuerfe-anzeigen', ['show' => true])->assertRedirect('/admin/login');
+        $this->get('/')->assertInertia(fn (AssertableInertia $page) => $page->where('auth.listsDrafts', false));
+    }
+
     public function test_a_scheduled_post_is_flagged_as_planned(): void
     {
         Post::create([

@@ -113,6 +113,11 @@ netcup Shared Hosting, kein Root, keine Dauerprozesse:
   liegen. Neue Kommentare meldet `wandermaeuse:notify-comments` bei jedem
   Scheduler-Lauf in einer Mail an alle Admin-Konten; gemeldet ist, was
   `notified_at` trägt.
+- Angemeldet zeigen Startseite, Eintraege und Route auch Entwuerfe, markiert
+  mit `DraftFlag`. Der Schalter "Entwuerfe zeigen" in der oeffentlichen
+  Navigation nimmt sie fuer die Sitzung aus allen Listen
+  (`App\Support\DraftPreview`); unter seiner Adresse bleibt ein Entwurf fuer
+  Angemeldete trotzdem lesbar.
 - Newsletter: Double Opt-in ist in Deutschland Pflicht. Unbestätigte Adressen
   dürfen nie eine Kampagne bekommen (`Subscriber::scopeMailable`).
 - Vor dem Commit: `php artisan test` und `npx tsc --noEmit`.

@@ -46,6 +46,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/', Admin\DashboardController::class)->name('dashboard');
 
+        // Schalter in der oeffentlichen Navigation: Entwuerfe in den Listen zeigen oder nicht.
+        Route::put('entwuerfe-anzeigen', [Admin\DraftPreviewController::class, 'update'])->name('drafts.update');
+
         Route::get('startseite', [Admin\HomeSettingsController::class, 'edit'])->name('home.edit');
         Route::put('startseite', [Admin\HomeSettingsController::class, 'update'])->name('home.update');
 

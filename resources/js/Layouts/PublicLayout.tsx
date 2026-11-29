@@ -1,4 +1,4 @@
-import { Link, usePage } from '@inertiajs/react';
+import { Link, router, usePage } from '@inertiajs/react';
 import { useEffect, useState, type ReactNode } from 'react';
 import MiniPlayer from '@/Components/MiniPlayer';
 import type { SharedProps } from '@/types';
@@ -9,10 +9,31 @@ const NAV = [
     { href: '/newsletter', label: 'Newsletter' },
 ];
 
+/**
+ * Nur angemeldet: der Weg in die Verwaltung und der Schalter, ob die Listen
+ * Entwuerfe zeigen. Beides steht im Akzent und hinter einem Strich, damit es
+ * sich nicht wie ein Teil der Seite liest, die Leser sehen.
+ */
+function DraftSwitch({ on, className }: { on: boolean; className: string }) {
+    return (
+        <button
+            type="button"
+            role="switch"
+            aria-checked={on}
+            onClick={() => router.put('/admin/entwuerfe-anzeigen', { show: !on }, { preserveScroll: true })}
+            className={`label-xs items-center gap-2 text-accent transition-colors hover:text-ink ${className}`}
+        >
+            <span aria-hidden className={`size-2.5 border border-current ${on ? 'bg-current' : ''}`} />
+            Entwürfe zeigen
+        </button>
+    );
+}
+
 export default function PublicLayout({ children }: { children: ReactNode }) {
     const { url, props } = usePage<SharedProps>();
     const [menuOpen, setMenuOpen] = useState(false);
     const flash = props.flash;
+    const loggedIn = props.auth.user !== null;
 
     // Any navigation closes the menu, including the browser back button.
     useEffect(() => setMenuOpen(false), [url]);
@@ -30,7 +51,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                         Wandermäuse
                     </Link>
 
-                    <nav className="hidden gap-9 sm:flex" aria-label="Hauptnavigation">
+                    <nav className="hidden items-center gap-9 sm:flex" aria-label="Hauptnavigation">
                         {NAV.map((item) => (
                             <Link
                                 key={item.href}
@@ -42,6 +63,15 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                                 {item.label}
                             </Link>
                         ))}
+                        {loggedIn && (
+                            <>
+                                <span aria-hidden className="h-4 w-px bg-hairline" />
+                                <Link href="/admin" className="label-xs text-accent transition-colors hover:text-ink">
+                                    Verwaltung
+                                </Link>
+                                <DraftSwitch on={props.auth.listsDrafts} className="flex" />
+                            </>
+                        )}
                     </nav>
 
                     <button
@@ -66,6 +96,17 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                                 {item.label}
                             </Link>
                         ))}
+                        {loggedIn && (
+                            <div className="bg-paper-dim">
+                                <Link
+                                    href="/admin"
+                                    className="label-xs hairline-b flex min-h-14 items-center px-5 text-accent"
+                                >
+                                    Verwaltung
+                                </Link>
+                                <DraftSwitch on={props.auth.listsDrafts} className="flex min-h-14 w-full px-5" />
+                            </div>
+                        )}
                     </nav>
                 )}
             </header>

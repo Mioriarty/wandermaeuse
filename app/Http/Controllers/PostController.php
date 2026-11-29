@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Post;
 use App\Models\Stop;
+use App\Support\DraftPreview;
 use App\Support\Seo;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
@@ -13,7 +14,7 @@ class PostController extends Controller
 {
     public function index(): Response
     {
-        $posts = Post::listed(Auth::check())
+        $posts = Post::listed(DraftPreview::inLists())
             ->with(['stop', 'coverMedia'])
             ->newestFirst()
             ->get();

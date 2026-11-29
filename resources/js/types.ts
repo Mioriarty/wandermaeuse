@@ -96,7 +96,8 @@ export type CommentProps = {
 };
 
 export type SharedProps = {
-    auth: { user: { id: number; name: string; email: string } | null };
+    /** listsDrafts: ob die oeffentlichen Listen Entwuerfe zeigen (nur angemeldet je wahr). */
+    auth: { user: { id: number; name: string; email: string } | null; listsDrafts: boolean };
     flash: { success: string | null; error: string | null };
     seo: Record<string, string>;
 };

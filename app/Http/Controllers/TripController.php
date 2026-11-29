@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Stop;
+use App\Support\DraftPreview;
 use App\Support\Seo;
-use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -12,7 +12,7 @@ class TripController extends Controller
 {
     public function __invoke(): Response
     {
-        $stops = Stop::started()->with(['posts' => fn ($query) => $query->listed(Auth::check())->chronological()])
+        $stops = Stop::started()->with(['posts' => fn ($query) => $query->listed(DraftPreview::inLists())->chronological()])
             ->orderBy('position')
             ->get();
 
