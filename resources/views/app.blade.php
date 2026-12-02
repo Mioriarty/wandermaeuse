@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#fcfcfb">
 
+    {{-- Die Maus im Profil. Das SVG kennt den dunklen Modus selbst; die ico
+         bleibt fuer Browser ohne SVG-Favicon (Safari), das PNG fuer den
+         Home-Bildschirm. Beide sind aus der hellen Fassung gerendert. --}}
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="32x32">
+    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
+
     @php($seo = \App\Support\Seo::get())
     @php($title = $seo['title'] ?? 'Wandermäuse')
     @php($description = $seo['description'] ?? 'Ein Reiseblog über unsere Reise durch Süd- und Mittelamerika – mit Karte und Bildern.')
