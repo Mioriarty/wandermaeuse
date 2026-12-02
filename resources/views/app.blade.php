@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#fcfcfb">
 
-    {{-- Die Maus im Profil. Das SVG kennt den dunklen Modus selbst; die ico
-         bleibt fuer Browser ohne SVG-Favicon (Safari), das PNG fuer den
-         Home-Bildschirm. Beide sind aus der hellen Fassung gerendert. --}}
+    {{-- Die Maus im Profil auf durchsichtigem Grund. Das SVG kennt den
+         dunklen Modus selbst; die ico bleibt fuer Browser ohne SVG-Favicon
+         (Safari), das PNG fuer den Home-Bildschirm. Das PNG steht als
+         einziges auf Papier: iOS fuellt Durchsichtiges schwarz. --}}
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="32x32">
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">

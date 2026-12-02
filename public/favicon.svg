@@ -1,28 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <!-- Wandermaeuse: die Maus im Profil, das Ohr in Lagune (der Akzent der
-       Seite). Im dunklen Modus des Systems kehrt sie sich um: Papier auf
-       Tinte, das Ohr im aufgehellten Akzent. favicon.ico und
-       apple-touch-icon.png sind aus der hellen Fassung gerendert. Kein
-       doppelter Bindestrich in diesem Kommentar, sonst ist das SVG kaputt. -->
+       Seite), auf durchsichtigem Grund. Die Fuge um das Ohr und das Auge sind
+       echte Loecher (Maske), keine Flaechen in Papierfarbe, sonst staenden sie
+       in einer dunklen Tableiste als helle Ringe da. Im dunklen Modus wird
+       die Maus papierweiss, das Ohr der aufgehellte Akzent. favicon.ico ist
+       aus der hellen Fassung gerendert, apple-touch-icon.png ebenso, aber auf
+       Papier, weil iOS Durchsichtiges schwarz fuellt. Kein doppelter
+       Bindestrich in diesem Kommentar, sonst ist das SVG kaputt. -->
   <style>
-    .bg { fill: #fcfcfb; }
     .fg { fill: #171512; }
     .tail { fill: none; stroke: #171512; stroke-width: 1.8; }
-    .ear { fill: #1f7a7c; stroke: #fcfcfb; stroke-width: 2.5; }
-    .eye { fill: #fcfcfb; }
+    .ear { fill: #1f7a7c; }
     @media (prefers-color-scheme: dark) {
-      .bg, .eye { fill: #171512; }
       .fg { fill: #fcfcfb; }
       .tail { stroke: #fcfcfb; }
-      .ear { fill: #5fb3b0; stroke: #171512; }
+      .ear { fill: #5fb3b0; }
     }
   </style>
-  <rect class="bg" width="64" height="64"/>
   <g transform="translate(0 -2)">
-    <path class="tail" d="M16 46 Q4 47 6 55 Q9 61 23 58"/>
-    <path class="fg" d="M14 47 C14 33 24 24 35 25 C45 26 52 34 57 41 C58.5 43.5 57 46 54 46.5 L48 47 Z"/>
+    <mask id="cut">
+      <rect x="-8" y="-8" width="80" height="80" fill="#fff"/>
+      <circle cx="33" cy="24" r="10.75" fill="#000"/>
+      <circle cx="46" cy="35" r="2" fill="#000"/>
+    </mask>
+    <g mask="url(#cut)">
+      <path class="tail" d="M16 46 Q4 47 6 55 Q9 61 23 58"/>
+      <path class="fg" d="M14 47 C14 33 24 24 35 25 C45 26 52 34 57 41 C58.5 43.5 57 46 54 46.5 L48 47 Z"/>
+      <circle class="fg" cx="57" cy="42.5" r="2.4"/>
+    </g>
     <circle class="ear" cx="33" cy="24" r="9.5"/>
-    <circle class="eye" cx="46" cy="35" r="2"/>
-    <circle class="fg" cx="57" cy="42.5" r="2.4"/>
   </g>
 </svg>
