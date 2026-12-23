@@ -21,6 +21,13 @@ Reiseblog auf Laravel 13 + Inertia 3 + React 19 + TypeScript + Tailwind 4.
 - Fotos in Einträgen öffnen per Tippen in der Lightbox (`Lightbox.tsx`,
   eigene Pointer-Gesten, keine Bibliothek). Ein Block holt sie mit
   `useLightbox(bilder, unterschrift)` und gibt `open` als `onOpen` an `Frame`.
+- Links im Text setzt nur der Link-Dialog (`LinkDialog.tsx`): angezeigter
+  Text und Ziel getrennt, kein Autolink, auch nicht beim Einfuegen
+  (fremde `<a>` werden beim Einfuegen entfernt). Ein Link auf einen anderen
+  Eintrag traegt `data-post-id`; `App\Support\EntryLinks` setzt die `href`
+  bei jeder Auslieferung neu aus dem aktuellen Slug, Gaeste bekommen bei
+  unveroeffentlichtem oder geloeschtem Ziel nur den Text. Die gespeicherte
+  `href` ist also nur eine Momentaufnahme – nie darauf verlassen.
 - Bilder waehlt die Verwaltung ueberall im Modal `ImageSelectModal.tsx`
   (ueber `MediaPicker`/`MultiMediaPicker`), mit derselben Lightbox zum
   Auswaehlen. Die Bildliste teilen sich alle Felder einer Seite ueber

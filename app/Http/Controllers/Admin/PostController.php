@@ -45,7 +45,7 @@ class PostController extends Controller
             'post' => null,
             'blocks' => [],
             'composition' => null,
-            ...$this->formOptions(),
+            ...$this->formOptions(null),
         ]);
     }
 
@@ -66,7 +66,7 @@ class PostController extends Controller
                 'status' => $post->status,
                 'published_at' => $post->published_at?->format('Y-m-d\TH:i'),
             ],
-            'blocks' => $post->blocksWithMedia(),
+            'blocks' => $post->blocksWithMedia(editing: true),
             'composition' => $post->composition ? [
                 'id' => $post->composition->id,
                 'title' => $post->composition->title,
@@ -76,7 +76,7 @@ class PostController extends Controller
                 'scoreUrl' => $post->composition->scoreUrl(),
                 'scoreIsPdf' => $post->composition->scoreIsPdf(),
             ] : null,
-            ...$this->formOptions(),
+            ...$this->formOptions($post),
         ]);
     }
 
@@ -199,9 +199,23 @@ class PostController extends Controller
     /**
      * @return array<string, mixed>
      */
-    private function formOptions(): array
+    private function formOptions(?Post $post): array
     {
         return [
+            // What the link dialog offers. The entry itself is left out, and
+            // the newest come first: those are the ones usually linked to.
+            'linkablePosts' => Post::with('stop')
+                ->when($post, fn ($query) => $query->whereKeyNot($post->id))
+                ->newestFirst()
+                ->get()
+                ->map(fn (Post $other) => [
+                    'id' => $other->id,
+                    'title' => $other->title,
+                    'slug' => $other->slug,
+                    'previewLabel' => $other->previewLabel(),
+                    'stopName' => $other->stop?->name,
+                ])
+                ->all(),
             'stops' => Stop::orderBy('position')->get(['id', 'name', 'country'])->all(),
             'blockTypes' => array_map(
                 fn (BlockType $type) => [

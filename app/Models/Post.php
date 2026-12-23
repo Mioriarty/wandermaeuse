@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\EntryLinks;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -145,16 +146,23 @@ class Post extends Model
      * Resolve every block's media ids into image props in a single query, so
      * rendering a post with six galleries is still two queries, not sixty.
      *
+     * Links to other entries get their target's current address on the way
+     * out (EntryLinks); `$editing` keeps every one of them for the editor.
+     *
      * @return list<array<string, mixed>>
      */
-    public function blocksWithMedia(): array
+    public function blocksWithMedia(bool $editing = false): array
     {
         $blocks = $this->relationLoaded('blocks') ? $this->blocks : $this->blocks()->get();
 
         $ids = $blocks->flatMap->mediaIds()->unique()->all();
         $media = Media::whereIn('id', $ids)->get()->keyBy('id');
 
-        return $blocks->map(function (PostBlock $block) use ($media) {
+        $htmls = $blocks->map(fn (PostBlock $block) => $block->data['html'] ?? null)->filter(fn ($html) => is_string($html));
+        $linkIds = EntryLinks::postIds($htmls);
+        $targets = $linkIds === [] ? collect() : Post::whereIn('id', $linkIds)->get()->keyBy('id');
+
+        return $blocks->map(function (PostBlock $block) use ($media, $targets, $editing) {
             $images = [];
             foreach ($block->mediaIds() as $id) {
                 if ($found = $media->get($id)) {
@@ -162,10 +170,15 @@ class Post extends Model
                 }
             }
 
+            $data = $block->data ?? [];
+            if (isset($data['html']) && is_string($data['html'])) {
+                $data['html'] = EntryLinks::resolve($data['html'], $targets, $editing);
+            }
+
             return [
                 'id' => $block->id,
                 'type' => $block->type->value,
-                'data' => $block->data ?? [],
+                'data' => $data,
                 'images' => $images,
             ];
         })->all();

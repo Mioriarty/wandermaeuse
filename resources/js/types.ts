@@ -146,3 +146,12 @@ export type NightsAhead = {
     gaps: NightRun[];
     conflicts: NightRun[];
 };
+
+/** An entry the link dialog of the text editor offers to link to. */
+export type LinkablePost = {
+    id: number;
+    title: string;
+    slug: string;
+    previewLabel: 'Entwurf' | 'Geplant' | null;
+    stopName: string | null;
+};

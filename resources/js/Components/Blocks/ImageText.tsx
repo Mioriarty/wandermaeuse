@@ -1,4 +1,5 @@
 import Caption from '@/Components/Caption';
+import RichHtml from '@/Components/RichHtml';
 import Frame from '@/Components/Frame';
 import { useLightbox } from '@/Components/Lightbox';
 import type { BlockProps } from '@/types';
@@ -43,11 +44,11 @@ export default function ImageText({ block }: { block: BlockProps }) {
                 )}
                 {/* Same type as a plain text block, so the running text does
                     not change size when it passes a picture. */}
-                <div
+                <RichHtml
                     className={`prose-column text-[1.0625rem] text-ink-soft md:text-lg ${size.text} ${
                         imageRight ? 'md:order-1' : 'md:order-2'
                     }`}
-                    dangerouslySetInnerHTML={{ __html: html }}
+                    html={html}
                 />
             </div>
         </div>
