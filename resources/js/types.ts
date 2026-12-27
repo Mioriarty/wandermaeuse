@@ -99,6 +99,8 @@ export type SharedProps = {
     /** listsDrafts: ob die oeffentlichen Listen Entwuerfe zeigen (nur angemeldet je wahr). */
     auth: { user: { id: number; name: string; email: string } | null; listsDrafts: boolean };
     flash: { success: string | null; error: string | null };
+    /** Abgelehnte Felder der letzten Anfrage. */
+    errors: Record<string, string | string[]>;
     seo: Record<string, string>;
 };
 

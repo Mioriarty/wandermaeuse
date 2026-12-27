@@ -133,17 +133,6 @@ export default function PostEdit({ post, blocks, composition, stops, blockTypes,
                         <Panel title="Abschnitte">
                             <BlockEditor blocks={editorBlocks} onChange={setEditorBlocks} blockTypes={blockTypes} />
                         </Panel>
-
-                        {post ? (
-                            <CompositionForm postId={post.id} composition={composition} />
-                        ) : (
-                            <Panel title="Komposition">
-                                <p className="text-sm text-graphite">
-                                    Speichere den Eintrag einmal, dann kannst du hier die Komposition und die
-                                    Noten hochladen.
-                                </p>
-                            </Panel>
-                        )}
                     </div>
 
                     <div className="flex flex-col gap-6">
@@ -242,6 +231,24 @@ export default function PostEdit({ post, blocks, composition, stops, blockTypes,
                         </Panel>
                     </div>
                 </form>
+
+                {/* A form of its own, so it has to sit outside the entry's: a
+                    browser swallows the submit event of a nested form and
+                    reloads the page instead of uploading. */}
+                <div className="mt-6 grid gap-6 xl:grid-cols-3">
+                    <div className="xl:col-span-2">
+                        {post ? (
+                            <CompositionForm postId={post.id} composition={composition} />
+                        ) : (
+                            <Panel title="Komposition">
+                                <p className="text-sm text-graphite">
+                                    Speichere den Eintrag einmal, dann kannst du hier die Komposition und die
+                                    Noten hochladen.
+                                </p>
+                            </Panel>
+                        )}
+                    </div>
+                </div>
             </MediaLibraryProvider>
         </AdminLayout>
     );

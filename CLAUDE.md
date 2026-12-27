@@ -28,6 +28,12 @@ Reiseblog auf Laravel 13 + Inertia 3 + React 19 + TypeScript + Tailwind 4.
   bei jeder Auslieferung neu aus dem aktuellen Slug, Gaeste bekommen bei
   unveroeffentlichtem oder geloeschtem Ziel nur den Text. Die gespeicherte
   `href` ist also nur eine Momentaufnahme – nie darauf verlassen.
+- Fehler beim Speichern zeigt in der ganzen Verwaltung `SaveNotice.tsx` (im
+  `AdminLayout`): abgelehnte Felder, `flash.error`, Serverfehler, fehlende
+  Verbindung. Die deutschen Texte dazu stehen in `lang/de/validation.php`; ein
+  neues Formularfeld bekommt dort unter `attributes` seinen Namen. Formulare
+  nie ineinander schachteln – der Browser laedt dann die Seite neu, statt zu
+  speichern (daran scheiterte das Hochladen der Kompositionen).
 - Bilder waehlt die Verwaltung ueberall im Modal `ImageSelectModal.tsx`
   (ueber `MediaPicker`/`MultiMediaPicker`), mit derselben Lightbox zum
   Auswaehlen. Die Bildliste teilen sich alle Felder einer Seite ueber

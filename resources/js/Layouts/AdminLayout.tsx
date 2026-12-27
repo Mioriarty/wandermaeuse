@@ -1,5 +1,6 @@
 import { Link, router, usePage } from '@inertiajs/react';
 import { useEffect, useState, type ReactNode } from 'react';
+import SaveNotice from '@/Components/Admin/SaveNotice';
 import type { SharedProps } from '@/types';
 
 const NAV = [
@@ -121,16 +122,7 @@ export default function AdminLayout({ children, title, actions }: Props) {
                 )}
             </header>
 
-            {props.flash?.success && (
-                <p role="status" className="border-b border-ink bg-ink px-6 py-2 text-sm text-paper">
-                    {props.flash.success}
-                </p>
-            )}
-            {props.flash?.error && (
-                <p role="alert" className="border-b border-error bg-error px-6 py-2 text-sm text-paper">
-                    {props.flash.error}
-                </p>
-            )}
+            <SaveNotice />
 
             <div className="px-6 py-8">
                 <div className="mb-8 flex flex-wrap items-center justify-between gap-4">

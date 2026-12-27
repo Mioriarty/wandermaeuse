@@ -84,7 +84,7 @@ export default function CompositionForm({ postId, composition }: Props) {
                     <Field
                         label="Audiodatei"
                         error={form.errors.audio}
-                        hint={composition?.audioUrl ? 'Eine neue Datei ersetzt die bisherige.' : 'MP3, M4A, OGG oder WAV.'}
+                        hint={composition?.audioUrl ? 'Eine neue Datei ersetzt die bisherige.' : 'MP3, M4A, OGG oder WAV, bis 40 MB.'}
                     >
                         <input
                             ref={audioRef}
@@ -98,7 +98,7 @@ export default function CompositionForm({ postId, composition }: Props) {
                     <Field
                         label="Noten"
                         error={form.errors.score}
-                        hint={composition?.scoreUrl ? 'Eine neue Datei ersetzt die bisherige.' : 'PDF, JPG oder PNG.'}
+                        hint={composition?.scoreUrl ? 'Eine neue Datei ersetzt die bisherige.' : 'PDF, JPG oder PNG, bis 20 MB.'}
                     >
                         <input
                             ref={scoreRef}
@@ -151,9 +151,16 @@ export default function CompositionForm({ postId, composition }: Props) {
                     ) : (
                         <span />
                     )}
-                    <Button type="submit" disabled={form.processing}>
-                        {form.processing ? 'Lädt hoch …' : 'Komposition speichern'}
-                    </Button>
+                    <div className="flex items-center gap-3">
+                        {form.recentlySuccessful && (
+                            <span role="status" className="text-xs text-graphite">
+                                Gespeichert
+                            </span>
+                        )}
+                        <Button type="submit" disabled={form.processing}>
+                            {form.processing ? 'Lädt hoch …' : 'Komposition speichern'}
+                        </Button>
+                    </div>
                 </div>
             </form>
         </Panel>
