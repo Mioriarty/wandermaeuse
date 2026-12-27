@@ -114,8 +114,8 @@ class PostPeriodTest extends TestCase
 
         $this->get('/blog')->assertInertia(
             fn (AssertableInertia $page) => $page
-                ->where('groups.0.posts.0.period', ['from' => '2026-03-16', 'until' => '2026-03-16'])
-                ->where('groups.0.posts.1.period', null),
+                ->where('groups.0.posts.0.period', null)
+                ->where('groups.0.posts.1.period', ['from' => '2026-03-16', 'until' => '2026-03-16']),
         );
     }
 

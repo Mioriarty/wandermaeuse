@@ -16,15 +16,18 @@ class PostController extends Controller
     {
         $posts = Post::listed(DraftPreview::inLists())
             ->with(['stop', 'coverMedia'])
-            ->newestFirst()
+            ->reverseChronological()
             ->get();
 
-        // Grouped by country, but kept in publication order - the trip reads
-        // as a sequence, not as an alphabetised index.
+        // A heading per stretch of the trip, not per country: coming back to a
+        // country opens a new group under the same name, so the order of the
+        // entries is never broken for the sake of a heading.
+        $country = fn (Post $post): string => $post->stop?->country ?? 'Unterwegs';
+
         $groups = $posts
-            ->groupBy(fn (Post $post) => $post->stop?->country ?? 'Unterwegs')
-            ->map(fn ($group, $country) => [
-                'country' => $country,
+            ->chunkWhile(fn (Post $post, int $key, $chunk) => $country($post) === $country($chunk->last()))
+            ->map(fn ($group) => [
+                'country' => $country($group->first()),
                 'posts' => $group->map->toCardProps()->values()->all(),
             ])
             ->values()

@@ -25,7 +25,8 @@ export default function BlogIndex({ groups, total }: { groups: Group[]; total: n
                 )}
 
                 {groups.map((group) => (
-                    <section key={group.country} className="mb-16" aria-label={group.country}>
+                    // The country alone is no key: every return to it is a group of its own.
+                    <section key={group.posts[0].id} className="mb-16" aria-label={group.country}>
                         <h2 className="label-xs sticky top-14 z-10 bg-paper/95 py-3 backdrop-blur-sm sm:top-18 text-graphite">
                             {group.country}
                         </h2>

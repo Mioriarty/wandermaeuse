@@ -132,6 +132,11 @@ netcup Shared Hosting, kein Root, keine Dauerprozesse:
   (`App\Support\DraftPreview`); unter seiner Adresse bleibt ein Entwurf fuer
   Angemeldete trotzdem lesbar. Auf einem Eintrag selbst steht an seiner
   Stelle "Bearbeiten" (`editHref` an `PublicLayout`).
+- `/blog` laeuft rueckwaerts durch die Reise (`Post::reverseChronological()`:
+  erster Tag des Zeitraums, sonst Veroeffentlichung), nicht nach
+  Veroeffentlichung – Eintraege erscheinen oft erst nach der Weiterreise. Eine
+  Laenderueberschrift gilt fuer aufeinanderfolgende Eintraege: kommen wir in
+  ein Land zurueck, steht es ein zweites Mal da, ohne Zusatz.
 - Newsletter: Double Opt-in ist in Deutschland Pflicht. Unbestätigte Adressen
   dürfen nie eine Kampagne bekommen (`Subscriber::scopeMailable`).
 - Vor dem Commit: `php artisan test` und `npx tsc --noEmit`.

@@ -107,6 +107,19 @@ class Post extends Model
             ->orderBy('id');
     }
 
+    /**
+     * The trip backwards: chronological() from its latest day to its first.
+     * Entries with no date at all are still being written and come on top;
+     * of two starting on the same day, the later published one comes first.
+     */
+    public function scopeReverseChronological(Builder $query): Builder
+    {
+        return $query->orderByRaw('coalesce(period_starts_on, published_at) is null desc')
+            ->orderByRaw('coalesce(period_starts_on, published_at) desc')
+            ->newestFirst()
+            ->orderByDesc('id');
+    }
+
     /** "Entwurf" or "Geplant" while readers cannot see the entry yet, else null. */
     public function previewLabel(): ?string
     {
