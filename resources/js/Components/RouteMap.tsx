@@ -86,15 +86,38 @@ function project(stops: StopProps[], projection: GeoProjection): Point[] {
 // Oeffentlich kommen nur Stationen an, an denen wir schon waren; nur die
 // Verwaltung sieht auch die kommenden und zeichnet sie grau. Der Weg teilt
 // sich an der letzten erreichten Station: bis dahin dunkel, danach grau.
+//
+// Jede Verbindung wird nur einmal gezeichnet, gleich in welche Richtung:
+// fahren wir dieselbe Strecke zurueck, fuellten die Striche der zweiten Linie
+// sonst die Luecken der ersten, und sie saehe durchgezogen aus. Gefahren geht
+// dabei vor geplant.
 function routeLines(points: Point[]) {
     const lastStarted = points.findLastIndex((p) => p.stop.started);
-    const line = (part: Point[]) =>
-        part.length < 2 ? '' : 'M' + part.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join('L');
+    const drawn = new Set<string>();
 
-    return {
-        pastD: line(points.slice(0, lastStarted + 1)),
-        futureD: line(points.slice(Math.max(lastStarted, 0))),
+    const line = (part: Point[]) => {
+        const at = part.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`);
+        let d = '';
+        let pen = '';
+
+        for (let i = 1; i < at.length; i++) {
+            const [from, to] = [at[i - 1], at[i]];
+            const leg = [from, to].sort().join('|');
+            if (from === to || drawn.has(leg)) continue;
+            drawn.add(leg);
+            // Nach einer ausgelassenen Verbindung setzt der Stift neu an.
+            d += pen === from ? `L${to}` : `M${from}L${to}`;
+            pen = to;
+        }
+
+        return d;
     };
+
+    // Reihenfolge zaehlt: was gefahren ist, belegt seine Verbindungen zuerst.
+    const pastD = line(points.slice(0, lastStarted + 1));
+    const futureD = line(points.slice(Math.max(lastStarted, 0)));
+
+    return { pastD, futureD };
 }
 
 type Props = {
